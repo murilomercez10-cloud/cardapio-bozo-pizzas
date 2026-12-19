@@ -11,7 +11,7 @@
 
   // Foto que aparece no quadro de cada grupo (nome em minúsculas e sem acento).
   var FOTOS = {
-    "calzones": ["assets/img/calzone-aberto.jpg", "assets/img/calzone-inteiro.jpg"]
+    "calzones": ["calzone-aberto.jpg", "calzone-inteiro.jpg"]
   };
 
   /* Cópia de segurança: usada só se a planilha não responder e não houver
