@@ -1,0 +1,168 @@
+/* Visual "trailer" da Bozó Pizzas: fundo marrom, toldo listrado, quadros creme.
+   Para trocar as cores, mude só este bloco (e o mesmo em style.css). */
+:root {
+  --vermelho: #C62A1A;
+  --creme: #FFF3E0;
+  --amarelo: #FFC93C;
+  --marrom: #5A2A14;
+  --escuro: #2A1B14;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 64px; }
+body {
+  margin: 0; color: var(--creme); font-family: "Poppins", system-ui, sans-serif; font-size: 15px;
+  background:
+    radial-gradient(rgba(255,243,224,.05) 1px, transparent 1px) 0 0 / 14px 14px,
+    radial-gradient(circle at 15% 10%, #3A2519 0, transparent 40%),
+    var(--escuro);
+  padding-bottom: 70px;
+}
+
+/* toldo listrado */
+.toldo {
+  height: 58px; position: relative;
+  background: repeating-linear-gradient(90deg, var(--vermelho) 0 44px, var(--creme) 44px 88px);
+  border-top: 8px solid var(--marrom);
+  filter: drop-shadow(0 4px 0 rgba(0,0,0,.35));
+}
+.toldo::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -14px; height: 14px;
+  background:
+    radial-gradient(circle at 22px 0, var(--vermelho) 21px, transparent 22px) 0 0 / 88px 14px repeat-x,
+    radial-gradient(circle at 66px 0, var(--creme) 21px, transparent 22px) 0 0 / 88px 14px repeat-x;
+}
+
+/* cabeçalho */
+.topo {
+  max-width: 980px; margin: 0 auto; padding: 30px 18px 6px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+}
+.marca { flex: 1 1 300px; }
+.selo {
+  display: inline-block; background: var(--amarelo); color: var(--escuro);
+  font-family: "Bebas Neue", sans-serif; font-size: 17px; letter-spacing: 3px;
+  padding: 3px 12px 1px; border-radius: 4px; transform: rotate(-3deg);
+}
+h1 { margin: 8px 0 0; font-family: "Anton", Impact, sans-serif; font-weight: 400; line-height: .88; }
+h1 .a { display: block; font-size: clamp(84px, 26vw, 128px); letter-spacing: 3px; text-shadow: 5px 5px 0 var(--vermelho); }
+h1 .b { display: block; font-size: clamp(44px, 14vw, 66px); letter-spacing: .22em; color: var(--amarelo); margin-top: 4px; }
+.slogan { font-family: "Dancing Script", cursive; font-size: 27px; margin: 8px 0 0; }
+.slogan b { color: var(--amarelo); }
+.trailer { flex: 1 1 280px; max-width: 380px; margin: 0 auto; }
+.trailer svg { width: 100%; height: auto; display: block; }
+
+.aviso {
+  max-width: 944px; margin: 12px 18px 0; background: var(--amarelo); color: var(--escuro);
+  border-radius: 12px; padding: 10px 16px; font-weight: 600; text-align: center;
+}
+
+/* fotos */
+.faixa-fotos {
+  max-width: 980px; margin: 16px auto 0; padding: 0 18px;
+  display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 10px;
+}
+.faixa-fotos img {
+  width: 100%; height: clamp(84px, 22vw, 150px); object-fit: cover; display: block;
+  border-radius: 12px; border: 3px solid var(--creme); box-shadow: 0 6px 14px rgba(0,0,0,.45);
+}
+.faixa-fotos img.branco { background: #fff; }
+
+/* atalhos */
+.nav {
+  position: sticky; top: 0; z-index: 5; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+  max-width: 980px; margin: 16px auto 0; padding: 10px 18px; background: rgba(42,27,20,.94);
+}
+.nav::-webkit-scrollbar { display: none; }
+.chip {
+  flex: 0 0 auto; text-decoration: none; background: var(--vermelho); color: var(--creme);
+  font-family: "Bebas Neue", sans-serif; font-size: 18px; letter-spacing: 1.5px;
+  border-radius: 999px; padding: 6px 16px 4px;
+}
+.chip:last-child { background: transparent; border: 2px solid var(--amarelo); color: var(--amarelo); }
+
+/* quadros */
+#quadros { max-width: 980px; margin: 6px auto 0; padding: 0 18px; display: grid; gap: 22px; }
+.carregando { text-align: center; color: var(--amarelo); font-weight: 600; }
+.quadro {
+  background: var(--creme); color: var(--escuro); border-radius: 18px; padding: 16px 16px 12px;
+  box-shadow: 0 7px 0 var(--marrom);
+}
+.tit { display: flex; align-items: center; gap: 12px; }
+.tit h2 { margin: 0; font-family: "Anton", Impact, sans-serif; font-weight: 400; font-size: 30px; letter-spacing: 3px; color: var(--vermelho); line-height: 1; }
+.tit .lin { flex: 1; height: 3px; background: repeating-linear-gradient(90deg, var(--vermelho) 0 10px, transparent 10px 16px); }
+
+.tags { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 8px; margin: 12px 0 4px; }
+.tag {
+  position: relative; background: var(--vermelho); color: var(--creme); border-radius: 6px;
+  padding: 8px 10px 6px 26px; clip-path: polygon(16px 0, 100% 0, 100% 100%, 16px 100%, 0 50%);
+}
+.tag::before { content: ""; position: absolute; left: 10px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--creme); }
+.tag b { display: block; font-family: "Anton", Impact, sans-serif; font-weight: 400; font-size: 20px; line-height: 1; }
+.tag span { display: block; font-size: 11px; color: var(--amarelo); font-weight: 600; }
+.tag i { display: block; font-style: normal; font-family: "Bebas Neue", sans-serif; font-size: 25px; line-height: 1; }
+
+.recado { margin: 8px 0 4px; font-size: 12.5px; font-style: italic; color: var(--marrom); }
+.corpo { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+.lista { flex: 1 1 280px; }
+@media (min-width: 720px) { .lista.duas { columns: 2; column-gap: 28px; } }
+.item { padding: 7px 0 8px; border-bottom: 1px solid rgba(90,42,20,.15); break-inside: avoid; }
+.linha { display: flex; align-items: baseline; gap: 6px; }
+.nome { font-family: "Bebas Neue", sans-serif; font-size: 21px; letter-spacing: 1px; line-height: 1.05; }
+.pontos { flex: 1; border-bottom: 2px dotted rgba(90,42,20,.35); transform: translateY(-4px); min-width: 12px; }
+.preco { font-family: "Bebas Neue", sans-serif; font-size: 21px; color: var(--vermelho); white-space: nowrap; }
+.preco.consulte { font-family: "Poppins", sans-serif; font-size: 12.5px; font-style: italic; }
+.det { font-size: 12.5px; color: var(--marrom); line-height: 1.35; margin-top: 1px; }
+.selos { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+.selos span { background: rgba(198,42,26,.1); color: var(--vermelho); border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 600; }
+
+.fotos-quadro { flex: 1 1 220px; max-width: 320px; display: grid; gap: 10px; margin: 8px auto 0; }
+.fotos-quadro img { width: 100%; border-radius: 12px; border: 3px solid var(--escuro); display: block; background: #fff; }
+.fotos-quadro img + img { max-height: 150px; object-fit: contain; }
+
+.destaque {
+  margin: 14px 0 4px; background: var(--vermelho); color: var(--creme); border-radius: 14px;
+  padding: 10px 14px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px;
+}
+.d-tit { font-family: "Anton", Impact, sans-serif; font-size: 22px; letter-spacing: 1px; }
+.d-tit b { font-weight: 400; }
+.d-tit em { font-style: normal; color: var(--amarelo); margin-left: 8px; }
+.destaque span { font-size: 13px; }
+
+.adicional { max-width: 940px; margin: 18px auto 0; text-align: center; color: var(--amarelo); font-weight: 600; }
+
+/* onde estamos */
+.onde {
+  max-width: 944px; margin: 26px auto 0; border: 2px solid rgba(255,243,224,.25); border-radius: 18px;
+  padding: 16px 18px; background: rgba(255,243,224,.06);
+}
+@media (max-width: 980px) { .onde { margin-left: 18px; margin-right: 18px; } }
+.onde h2 { margin: 0 0 8px; font-family: "Anton", Impact, sans-serif; font-weight: 400; font-size: 28px; letter-spacing: 3px; color: var(--amarelo); }
+.onde ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.onde li b { display: block; font-family: "Bebas Neue", sans-serif; font-weight: 400; font-size: 18px; letter-spacing: 1.5px; color: var(--amarelo); }
+.onde a { color: var(--creme); }
+.botoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.pilula {
+  white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+  background: var(--amarelo); color: var(--escuro); border-radius: 999px; padding: 10px 18px 9px;
+  font-weight: 600;
+}
+.pilula.clara { background: transparent; color: var(--creme); border: 2px solid var(--creme); }
+
+/* rodapé */
+.rodape { margin-top: 30px; text-align: center; }
+.chama { font-family: "Dancing Script", cursive; font-size: 32px; margin: 0 0 16px; transform: rotate(-2deg); }
+.chama b { font-family: "Anton", Impact, sans-serif; font-weight: 400; color: var(--amarelo); letter-spacing: 2px; }
+.pista { height: 46px; background: #1C120D; border-top: 4px solid var(--marrom); position: relative; }
+.pista::after { content: ""; position: absolute; left: 0; right: 0; top: 19px; height: 4px; background: repeating-linear-gradient(90deg, var(--amarelo) 0 40px, transparent 40px 80px); }
+
+/* botão flutuante de pedido */
+.flutuante {
+  position: fixed; right: 16px; bottom: 16px; z-index: 9; display: inline-flex; align-items: center; gap: 8px;
+  background: var(--vermelho); color: var(--creme); text-decoration: none; border-radius: 999px;
+  padding: 12px 20px; font-family: "Anton", Impact, sans-serif; font-size: 18px; letter-spacing: 1px;
+  box-shadow: 0 6px 16px rgba(0,0,0,.5), 0 0 0 3px var(--creme);
+}
+[hidden] { display: none !important; }
+@media (min-width: 981px) { .aviso { margin-left: auto; margin-right: auto; } }
+.fotos-quadro { max-width: 280px; }
