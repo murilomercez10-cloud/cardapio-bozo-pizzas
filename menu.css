@@ -166,3 +166,6 @@ h1 .b { display: block; font-size: clamp(44px, 14vw, 66px); letter-spacing: .22e
 [hidden] { display: none !important; }
 @media (min-width: 981px) { .aviso { margin-left: auto; margin-right: auto; } }
 .fotos-quadro { max-width: 280px; }
+/* telefone em preto (o link do "Onde estamos" não pode deixar o texto claro) */
+.onde .pilula.bt-zap, .pilula.bt-zap { color: #000; }
+.onde .pilula.clara { color: var(--creme); }
